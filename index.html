@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой бот</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+
+      /* фон — можна зробити картинку або градієнт */
+      background: url("https://cdn.pixabay.com/photo/2021/09/13/21/06/floral-background-6622475_1280.png") no-repeat center center/cover;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #4cafef;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #1f8dd6;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Привет 👋</h2>
+    <p>Это пример WebApp с фоном!</p>
+    <button class="btn" onclick="sendData()">Отправить данные боту</button>
+  </div>
+
+  <script>
+    // Це метод Telegram WebApp для відправки даних назад у бот
+    function sendData() {
+      if (window.Telegram && Telegram.WebApp) {
+        Telegram.WebApp.sendData("Пример данных от WebApp 🌸");
+      } else {
+        alert("Не запущено через Telegram");
+      }
+    }
+  </script>
+</body>
+</html>
